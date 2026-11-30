@@ -370,8 +370,11 @@ function render() {
 const DROPBOX = "Dropbox";
 const EXPORT_DIR = "/Andy Cruz/Cruz Productions Inc/Greatness_Tracker_Results";
 let exportBusy = false, exportMsg = "";
+function stripSymbols(t) {
+  return String(t).replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0E\uFE0F\u200D\u20E3]/gu, "").replace(/\s+/g, " ").trim();
+}
 function csvCell(v) {
-  let t = v == null ? "" : String(v);
+  let t = v == null ? "" : (typeof v === "string" ? stripSymbols(v) : String(v));
   if (typeof v === "string" && /^[=+\-@]/.test(t)) t = "'" + t;
   return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
 }
@@ -581,7 +584,7 @@ function classify(ev, cat, name) {
     if (!name) return;
     week.days[dk][cat].push(name);
   }
-  reviewed()[ev.id] = { cat, name: cat === "skip" ? "" : name, day: dk, title: String(ev.summary || "") };
+  reviewed()[ev.id] = { cat, name: cat === "skip" ? "" : name, day: dk, title: stripSymbols(ev.summary || "") };
   render(); queueSave();
 }
 function undoReview(ev) {
