@@ -371,7 +371,7 @@ const DROPBOX = "Dropbox";
 const EXPORT_DIR = "/Andy Cruz/Cruz Productions Inc/Greatness_Tracker_Results";
 let exportBusy = false, exportMsg = "";
 function stripSymbols(t) {
-  return String(t).replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0E\uFE0F\u200D\u20E3]/gu, "").replace(/\s+/g, " ").trim();
+  return String(t).replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0E\uFE0F\u200D\u20E3\uFFFC\uFFFD]/gu, "").replace(/\s+/g, " ").trim();
 }
 function csvCell(v) {
   let t = v == null ? "" : (typeof v === "string" ? stripSymbols(v) : String(v));
